@@ -47,7 +47,9 @@ set list listchars=trail:· " Visualize trailing whitespace with a dot
 
 " - Insert filename (without path, without extension) as Markdown h1
 "   TODO: more proper way to open two lines
-nnoremap <Leader>f I# <C-r>=expand("%:t")<cr><Esc>F.d$o<Esc>o
+"   <C-r><C-r> inserts it literally: with one <C-r>, control characters in a
+"   filename act as typed keys, so opening a hostile file could run commands
+nnoremap <Leader>f I# <C-r><C-r>=expand("%:t")<cr><Esc>F.d$o<Esc>o
 
 " - Open a timestamped line
 nnoremap <Leader>t I<C-r>=strftime("[%H:%M]\n")<cr>
