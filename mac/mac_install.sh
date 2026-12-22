@@ -9,4 +9,4 @@ fi
 # mkdir -p for "no error if existing, make parent directories as needed" (https://linux.die.net/man/1/mkdir)
 
 mkdir -p ~/.config/karabiner/
-cp -iv karabiner.json ~/.config/karabiner/
+cp -iv "$(dirname "$0")/karabiner.json" ~/.config/karabiner/
