@@ -136,7 +136,11 @@ merge() {
     done
 
     tmux select-layout -t "$target" "$(with_csum "${width}x$height,0,0{$cells}")"
-    tmux rename-window -t "$target" -- "$names"
+    # rename-window expands formats, so a name holding #(command) would run it. Going through an option is
+    # safe, as the value of an option is not expanded again.
+    tmux set -w -t "$target" @merge_window_name "$names"
+    tmux rename-window -t "$target" '#{@merge_window_name}'
+    tmux set -wu -t "$target" @merge_window_name
     tmux set -w -t "$target" @merge_tab "$tab"
     tmux select-pane -t "$active"
 }
@@ -196,7 +200,7 @@ by_tag() {
 }
 
 explode_window() {
-    local win=$1 layout active current all n i pane tag first prev name auto width height
+    local win=$1 layout active current all n i pane tag first prev source auto width height
     local -a panes layouts cells widths
     layout=$(tmux display -p -t "$win" '#{window_layout}')
     layout=${layout#*,}
@@ -209,8 +213,8 @@ explode_window() {
     for ((i = n; i >= 1; i--)); do
         set -- ${panes[i]}
         first=$1
-        name=$(tmux display -p -t "$(tagged "$@")" '#{@merge_name}')
-        auto=$(tmux display -p -t "$(tagged "$@")" '#{@merge_auto}')
+        source=$(tagged "$@")
+        auto=$(tmux display -p -t "$source" '#{@merge_auto}')
         if ((i > 1)); then
             tmux break-pane -d -a -s "$first" -t "$win"
             shift
@@ -223,7 +227,7 @@ explode_window() {
         if [ -n "$auto" ]; then
             tmux set -wu -t "$first" automatic-rename
         else
-            tmux rename-window -t "$first" -- "$name"
+            tmux rename-window -t "$source" '#{@merge_name}' # not the name itself: see merge
         fi
         if [ "${layouts[i]}" != tiled ]; then
             read -r width height <<< "$(tmux display -p -t "$first" '#{window_width} #{window_height}')"
