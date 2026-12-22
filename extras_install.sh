@@ -1,18 +1,5 @@
-# Download & install Nord theme (https://www.nordtheme.com)
+# Nord theme (https://www.nordtheme.com): set in the terminal emulator, whose colours vim picks up
 echo "❄️  If you'd like to install Nord theme on your terminal emulator: https://www.nordtheme.com/ports"
-
-NORD_VIM=~/.vim/colors/nord.vim
-if [ ! -f "$NORD_VIM" ]; then
-    echo "Installing Nord vim to {$NORD_VIM}..."
-    mkdir -p ~/.vim/colors
-    curl https://raw.githubusercontent.com/arcticicestudio/nord-vim/master/colors/nord.vim > $NORD_VIM
-fi
-
-if ! grep -q "colo nord" ~/.vimrc
-then
-    script=$(basename -- "$0")
-    echo "colo nord \" added by "$script >> ~/.vimrc
-fi
 
 # Download & install vimwiki plugin
 # TODO: Add better package updating in this script
