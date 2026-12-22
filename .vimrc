@@ -1,4 +1,4 @@
-" https://github.com/dltn/dotfiles/blob/master/.vimrc
+" https://github.com/dltn/dotfiles/blob/main/.vimrc
 
 " # Basics
 

@@ -25,12 +25,8 @@ if ! grep -q "source.*dotfiles/aliases.sh" ~/.zshrc 2>/dev/null; then
     echo "Added source for aliases.sh to ~/.zshrc"
 fi
 
-# extras
-echo "Install extras? [y/N]"
-read answer
-if [ "$answer" != "${answer#[Yy]}" ]; then
-    sh extras_install.sh
+# git (asks first, as this sets the name and email on your commits)
+read -rp "Set global git identity to dltn? [y/N] " answer < /dev/tty
+if [[ $answer == [Yy]* ]]; then
+    "$DOTFILES_DIR/setup_git_config.sh"
 fi
-
-# configure git
-sh ./setup_git_config.sh
