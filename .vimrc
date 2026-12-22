@@ -26,6 +26,7 @@ set linebreak " soft wrap on whole words (i.e. not mid-word)
 " # Filesystem
 
 set directory=$HOME/.vim/swp// " Organize swp files in home dir
+set nomodeline " Ignore settings embedded in files (CVE-2026-34714, CVE-2026-34982)
 
 " # Style
 
